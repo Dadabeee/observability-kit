@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - kubernetes/namespace.yaml
+  - kubernetes/postgres/configmap.yaml
+  - kubernetes/postgres/secret.yaml
+  - kubernetes/postgres/service.yaml
+  - kubernetes/postgres/statefulset.yaml
+  - kubernetes/purchasing-portal/configmap.yaml
+  - kubernetes/purchasing-portal/secret.yaml
+  - kubernetes/purchasing-portal/service.yaml
+  - kubernetes/purchasing-portal/deployment.yaml
+  - kubernetes/connector-hub/configmap.yaml
+  - kubernetes/connector-hub/secret.yaml
+  - kubernetes/connector-hub/service.yaml
+  - kubernetes/connector-hub/deployment.yaml
+  - observability/prometheus/service.yaml
+  - observability/prometheus/deployment.yaml
+  - observability/grafana/datasource.yaml
+  - observability/grafana/dashboard-provider.yaml
+  - observability/grafana/service.yaml
+  - observability/grafana/deployment.yaml
+configMapGenerator:
+  - name: prometheus-config
+    namespace: portfolio
+    files:
+      - prometheus.yml=observability/prometheus/prometheus.yml
+      - rules.yml=observability/prometheus/rules.yml
+  - name: grafana-dashboards
+    namespace: portfolio
+    files:
+      - portfolio-overview.json=observability/grafana/dashboard.json
